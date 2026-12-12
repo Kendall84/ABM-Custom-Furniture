@@ -2,8 +2,11 @@
 (function () {
   'use strict';
 
-  // Número de WhatsApp con código de país (Costa Rica = 506), solo dígitos.
-  var WHATSAPP_NUMBER = '50684906198';
+  // Números de WhatsApp con código de país (Costa Rica = 506), solo dígitos.
+  // A este número llegan las cotizaciones del formulario.
+  var QUOTE_NUMBER = '50663783156';
+  // Número del enlace de WhatsApp en el pie de página.
+  var CONTACT_NUMBER = '50684906198';
 
   /* ---------- Cotizador ---------- */
   var form = document.getElementById('quote-form');
@@ -74,8 +77,8 @@
     return ok;
   }
 
-  function waLink(text) {
-    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+  function waLink(number, text) {
+    return 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
   }
 
   form.addEventListener('input', updatePreview);
@@ -88,12 +91,12 @@
       if (bad) bad.focus();
       return;
     }
-    window.open(waLink(buildMessage(d)), '_blank', 'noopener,noreferrer');
+    window.open(waLink(QUOTE_NUMBER, buildMessage(d)), '_blank', 'noopener,noreferrer');
   });
 
   var footWa = document.getElementById('foot-wa');
   if (footWa) {
-    footWa.href = waLink('Hola ABM Custom Furniture, quiero información.');
+    footWa.href = waLink(CONTACT_NUMBER, 'Hola ABM Custom Furniture, quiero información.');
     footWa.target = '_blank';
   }
 
