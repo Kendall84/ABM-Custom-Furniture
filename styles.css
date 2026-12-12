@@ -237,3 +237,4 @@ textarea { resize: vertical; }
   .marquee__track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 12px; }
   .marquee__track li[aria-hidden="true"] { display: none; }
 }
+.lead + .ba__title { margin-top: 1.5rem; }
