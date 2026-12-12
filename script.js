@@ -21,21 +21,44 @@
       .slice(0, max);
   }
 
-  function num(value) {
-    var n = parseFloat(String(value).replace(',', '.'));
-    return isFinite(n) && n > 0 && n <= 100 ? n : null;
+  // Opciones de "Qué necesitás" según sea para hogar o negocio.
+  var OPTIONS = {
+    Hogar: ['Cocina', 'Closet o dormitorio', 'Sala o mueble de TV', 'Baño', 'Otro'],
+    Negocio: [
+      'Oficina o estaciones de trabajo',
+      'Recepción o mostrador',
+      'Barra o mueble comercial',
+      'Clínica o consultorio',
+      'Exteriores o terraza',
+      'Otro'
+    ]
+  };
+
+  function fillOptions(tipo) {
+    var select = form.elements.servicio;
+    var list = OPTIONS[tipo] || OPTIONS.Hogar;
+    var keep = select.value;
+    select.textContent = '';
+    list.forEach(function (name) {
+      var opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      select.appendChild(opt);
+    });
+    if (list.indexOf(keep) !== -1) select.value = keep;
   }
 
   function getData() {
     var f = form.elements;
+    var tipo = f.tipo.value === 'Negocio' ? 'Negocio' : 'Hogar';
+    var servicio = clean(f.servicio.value, 60);
+    if (OPTIONS[tipo].indexOf(servicio) === -1) servicio = 'Otro';
     return {
-      tipo: f.tipo.value === 'Negocio' ? 'Negocio' : 'Hogar',
-      servicio: clean(f.servicio.value, 60),
-      ancho: num(f.ancho.value),
-      alto: num(f.alto.value),
+      tipo: tipo,
+      servicio: servicio,
       ubicacion: clean(f.ubicacion.value, 80),
       nombre: clean(f.nombre.value, 60),
-      detalles: clean(f.detalles.value, 400)
+      detalles: clean(f.detalles.value, 600)
     };
   }
 
@@ -44,20 +67,14 @@
     if (d.nombre) lines.push('Nombre: ' + d.nombre);
     lines.push('Para: ' + d.tipo);
     lines.push('Necesito: ' + d.servicio);
-    if (d.ancho || d.alto) {
-      var m = [];
-      if (d.ancho) m.push(d.ancho + ' m de ancho');
-      if (d.alto) m.push(d.alto + ' m de alto o fondo');
-      lines.push('Medidas aproximadas: ' + m.join(' x '));
-    }
+    if (d.detalles) lines.push('Lo que quiero: ' + d.detalles);
     if (d.ubicacion) lines.push('Ubicación: ' + d.ubicacion);
-    if (d.detalles) lines.push('Detalles: ' + d.detalles);
     return lines.join('\n');
   }
 
   function updatePreview() {
     var d = getData();
-    var touched = d.nombre || d.ubicacion || d.ancho || d.alto || d.detalles;
+    var touched = d.nombre || d.ubicacion || d.detalles;
     preview.textContent = touched ? buildMessage(d) : EMPTY_TEXT;
   }
 
@@ -72,14 +89,20 @@
     var ok = true;
     setError('nombre', '');
     setError('ubicacion', '');
+    setError('detalles', '');
     if (d.nombre.length < 2) { setError('nombre', 'Escribí tu nombre.'); ok = false; }
     if (d.ubicacion.length < 3) { setError('ubicacion', 'Indicá el cantón y la provincia.'); ok = false; }
+    if (d.detalles.length < 5) { setError('detalles', 'Contanos brevemente qué querés.'); ok = false; }
     return ok;
   }
 
   function waLink(number, text) {
     return 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
   }
+
+  Array.prototype.forEach.call(form.elements.tipo, function (r) {
+    r.addEventListener('change', function () { fillOptions(r.value); });
+  });
 
   form.addEventListener('input', updatePreview);
   form.addEventListener('change', updatePreview);
@@ -187,5 +210,6 @@
     document.querySelectorAll('.case__video video').forEach(function (v) { io.observe(v); });
   }
 
+  fillOptions(form.elements.tipo.value);
   updatePreview();
 })();

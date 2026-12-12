@@ -245,20 +245,14 @@
               <option value="Closet o dormitorio">Closet o dormitorio</option>
               <option value="Sala o mueble de TV">Sala o mueble de TV</option>
               <option value="Baño">Baño</option>
-              <option value="Mobiliario para negocio">Mobiliario para negocio</option>
               <option value="Otro">Otro</option>
             </select>
           </div>
 
-          <div class="row">
-            <div class="field">
-              <label for="ancho">Ancho (m)</label>
-              <input id="ancho" name="ancho" type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="3.5">
-            </div>
-            <div class="field">
-              <label for="alto">Alto o fondo (m)</label>
-              <input id="alto" name="alto" type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="2.4">
-            </div>
+          <div class="field">
+            <label for="detalles">Contanos qué querés</label>
+            <textarea id="detalles" name="detalles" rows="4" maxlength="600" placeholder="Ej.: cocina en L con isla, color blanco, para el próximo mes" required></textarea>
+            <small class="err" id="err-detalles" role="alert"></small>
           </div>
 
           <div class="field">
@@ -271,11 +265,6 @@
             <label for="nombre">Tu nombre</label>
             <input id="nombre" name="nombre" type="text" maxlength="60" placeholder="Nombre" required>
             <small class="err" id="err-nombre" role="alert"></small>
-          </div>
-
-          <div class="field">
-            <label for="detalles">Detalles <span class="opt">(opcional)</span></label>
-            <textarea id="detalles" name="detalles" rows="3" maxlength="400" placeholder="Materiales, colores, fecha ideal…"></textarea>
           </div>
 
           <button class="btn btn--wa btn--block" type="submit">Enviar por WhatsApp</button>
